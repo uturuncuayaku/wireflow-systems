@@ -1,3 +1,11 @@
+/**
+ * @file prisma/seed.ts
+ * @description Idempotent database seed script using Prisma upsert for baseline Wireflow / Ajaia users, documents, and shares.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();

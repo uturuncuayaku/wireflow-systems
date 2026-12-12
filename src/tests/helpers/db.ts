@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/helpers/db.ts
+ * @description Shared Prisma test fixture tracker and foreign-key-safe cleanup helpers.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomUUID } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 

@@ -1,3 +1,11 @@
+/**
+ * @file src/app/api/auth/handlers.ts
+ * @description OAuth callback and logout lifecycle handlers managing __Host- session and PKCE cookie cleanup.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import {
   buildExpiredHostCookieHeader,
   buildHostSessionCookieHeader,

@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/auth-pkce.test.ts
+ * @description Vitest unit tests for PKCE S256 generation, verification, and Keycloak role normalization.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { describe, expect, it } from "vitest";
 import {
   deriveS256CodeChallenge,

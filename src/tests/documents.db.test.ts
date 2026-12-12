@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/documents.db.test.ts
+ * @description Vitest integration suite for PostgreSQL Document, Share, and AssetRef constraints.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import {

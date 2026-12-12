@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/keycloak-claims.ts
+ * @description Defensive normalizer for Keycloak realm_access and resource_access role claims.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 export interface KeycloakClaims {
   sub?: string;
   email?: string;

@@ -1,3 +1,11 @@
+/**
+ * @file src/app/api/documents/upload/route.ts
+ * @description Next.js App Router API handler for importing text and Markdown files into documents.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 

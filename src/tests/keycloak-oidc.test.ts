@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/keycloak-oidc.test.ts
+ * @description Gated live Keycloak OIDC discovery smoke test (RUN_KEYCLOAK_TESTS=1).
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { describe, expect, it } from "vitest";
 
 const runKeycloak = process.env.RUN_KEYCLOAK_TESTS === "1";

@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/prisma-pkce-replay-store.ts
+ * @description PostgreSQL-backed one-time PKCE replay store using ConsumedPkceAttempt unique keyHash.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { createHash } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import type { ReplayStore } from "./pkce-callback";

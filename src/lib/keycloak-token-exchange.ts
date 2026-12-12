@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/keycloak-token-exchange.ts
+ * @description OAuth 2.1 authorization-code token exchanger with AbortController timeout and typed error mapping.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 export type FetchLike = (
   input: string | URL | Request,
   init?: RequestInit

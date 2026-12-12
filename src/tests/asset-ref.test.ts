@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/asset-ref.test.ts
+ * @description Vitest integration suite for AssetRef creation, SHA-256 verification, and RBAC.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import {
   computeSha256Hex,

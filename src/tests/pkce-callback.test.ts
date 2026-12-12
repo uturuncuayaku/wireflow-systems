@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/pkce-callback.test.ts
+ * @description Vitest suite for PKCE state/challenge validation, replay blocking, and error cookie cleanup.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {

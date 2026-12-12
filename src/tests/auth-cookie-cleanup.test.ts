@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/auth-cookie-cleanup.test.ts
+ * @description Vitest suite verifying dual Set-Cookie headers on OAuth callback and logout cookie clearing.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { createAuthLifecycleHandlers } from "../app/api/auth/handlers";

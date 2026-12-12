@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/jose-session.ts
+ * @description Asymmetric JWT verification helper backed by jose jwtVerify.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { jwtVerify, type JWTPayload } from "jose";
 
 export interface VerifyTokenOptions {

@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/keycloak-user-provisioning.test.ts
+ * @description Vitest integration suite for idempotent keycloakSub linking and concurrent login races.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import { provisionOrLinkKeycloakUser } from "../lib/provision-keycloak-user";
 import {

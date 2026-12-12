@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/document-authz.ts
+ * @description Centralized document authorization policy enforcing OWNER, wireflow-admin, EDITOR, and VIEWER RBAC.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import type { PrismaClient } from "@prisma/client";
 
 export type SharePermission = "VIEWER" | "EDITOR";

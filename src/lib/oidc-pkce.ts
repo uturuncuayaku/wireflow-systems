@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/oidc-pkce.ts
+ * @description OIDC PKCE S256 code_verifier/code_challenge generators and role claim helpers.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 export function generateCodeVerifier(): string {

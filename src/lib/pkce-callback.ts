@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/pkce-callback.ts
+ * @description Encrypted PKCE cookie sealing/unsealing, constant-time state/challenge validation, and replay guard.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { createHash, timingSafeEqual } from "node:crypto";
 import { EncryptJWT, jwtDecrypt, type JWTPayload } from "jose";
 import {

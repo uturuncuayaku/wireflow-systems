@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/pkce-token-callback.ts
+ * @description Full OAuth PKCE callback orchestrator combining replay protection, token exchange, and session minting.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import {
   buildExpiredHostCookieHeader,
   buildHostSessionCookieHeader,

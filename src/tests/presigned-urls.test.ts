@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/presigned-urls.test.ts
+ * @description Vitest suite for RBAC-gated presigned upload and download URL generation.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import type { CallerSession } from "../lib/document-authz";
 import {

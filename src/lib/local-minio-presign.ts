@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/local-minio-presign.ts
+ * @description Self-contained HMAC-SHA256 capability URL signer and verifier for local Docker MinIO storage.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type {
   PresignedUrlSigner,

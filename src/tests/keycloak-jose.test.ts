@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/keycloak-jose.test.ts
+ * @description Vitest suite for Keycloak role normalization and RS256 jose JWT verification.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { generateKeyPair, SignJWT } from "jose";
 import { beforeAll, describe, expect, it } from "vitest";
 import { normalizeKeycloakRoles } from "../lib/keycloak-claims";

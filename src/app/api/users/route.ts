@@ -1,3 +1,11 @@
+/**
+ * @file src/app/api/users/route.ts
+ * @description Next.js App Router API handler for listing workspace users.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ensureSeeded } from "@/lib/seedHelper";

@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/provision-keycloak-user.ts
+ * @description Idempotent Keycloak User provisioning and email_verified-gated keycloakSub linking.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import type { PrismaClient, User } from "@prisma/client";
 
 export interface VerifiedKeycloakIdentity {

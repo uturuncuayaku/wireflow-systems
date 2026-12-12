@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/helpers/schema-isolation.ts
+ * @description Per-file PostgreSQL schema isolation helper for parallel Vitest execution.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { PrismaClient } from "@prisma/client";

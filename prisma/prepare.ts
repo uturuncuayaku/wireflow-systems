@@ -1,3 +1,11 @@
+/**
+ * @file prisma/prepare.ts
+ * @description Synchronizes .env DATABASE_URL and configures Prisma datasource provider for PostgreSQL or SQLite.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import fs from "fs";
 import path from "path";
 

@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/asset-ref-service.ts
+ * @description Server-side AssetRef persistence and constant-time SHA-256 object integrity verification.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { PrismaClient } from "@prisma/client";
 import {

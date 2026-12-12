@@ -1,7 +1,21 @@
+/**
+ * @file src/lib/session-cookie.ts
+ * @description A256GCM JWE session token sealing/unsealing and __Host- Set-Cookie header builders.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { EncryptJWT, jwtDecrypt, type JWTPayload } from "jose";
 
 export const SESSION_COOKIE_NAME = "__Host-wireflow_session";
 export const PKCE_COOKIE_NAME = "__Host-wireflow_pkce";
+
+export interface SessionClaims {
+  sub: string;
+  email: string;
+  roles: string[];
+}
 
 export interface SessionPayload extends JWTPayload {
   sub: string;
@@ -16,7 +30,7 @@ export interface SessionCookieOptions {
 }
 
 export async function sealSessionToken(
-  payload: Omit<SessionPayload, "iat" | "exp">,
+  payload: SessionClaims,
   secretKey: Uint8Array,
   ttlSeconds: number
 ): Promise<string> {

@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/seedHelper.ts
+ * @description Helper utilities for deterministic baseline seeding.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { PrismaClient } from "@prisma/client";
 
 export async function ensureSeeded(prisma: PrismaClient) {

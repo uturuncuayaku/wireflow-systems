@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/documents.test.ts
+ * @description Vitest unit tests for core permission matrix and plain-text import parsing.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { describe, it, expect } from "vitest";
 
 // Test suite for Core Logic: Document Creation, Permissions, and File Parsing

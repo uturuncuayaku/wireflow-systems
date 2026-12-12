@@ -1,3 +1,11 @@
+/**
+ * @file src/lib/presigned-asset-urls.ts
+ * @description RBAC-gated presigned PUT upload and GET download URL service for document assets.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import type { PrismaClient } from "@prisma/client";
 import {
   authorizeDocumentAction,

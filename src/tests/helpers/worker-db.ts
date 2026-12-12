@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/helpers/worker-db.ts
+ * @description Worker-slot PrismaClient factory and TRUNCATE CASCADE reset helper.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { createHash } from "node:crypto";
 import { PrismaClient } from "@prisma/client";
 

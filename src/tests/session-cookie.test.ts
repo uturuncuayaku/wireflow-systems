@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/session-cookie.test.ts
+ * @description Vitest suite for A256GCM encrypted session tokens and __Host- cookie attributes.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {

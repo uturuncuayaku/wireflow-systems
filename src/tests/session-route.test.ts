@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/session-route.test.ts
+ * @description Vitest integration suite for the Next.js App Router session GET/POST route handlers.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {

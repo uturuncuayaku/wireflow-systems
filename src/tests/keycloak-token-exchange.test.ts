@@ -1,3 +1,11 @@
+/**
+ * @file src/tests/keycloak-token-exchange.test.ts
+ * @description Vitest suite for Keycloak token-endpoint errors, network failures, and AbortController timeouts.
+ * @author Antigravity (Gemini 4 Hydrogen Medium)
+ * @skills architecture-deck, personal-site-architecture
+ * @date 2026-12-12
+ */
+
 import { randomBytes } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sealPkceCookieValue, type ReplayStore } from "../lib/pkce-callback";
