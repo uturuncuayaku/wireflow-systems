@@ -2,26 +2,34 @@ import fs from "fs";
 import path from "path";
 
 const schemaPath = path.join(process.cwd(), "prisma", "schema.prisma");
+const envPath = path.join(process.cwd(), ".env");
 let schema = fs.readFileSync(schemaPath, "utf8");
 
-// Vercel Postgres provides POSTGRES_PRISMA_URL or POSTGRES_URL or DATABASE_URL
+function readEnvDatabaseUrl(): string {
+  if (!fs.existsSync(envPath)) return "";
+  const content = fs.readFileSync(envPath, "utf8");
+  const match = content.match(/^DATABASE_URL\s*=\s*"?([^"\r\n]+)"?/m);
+  return match ? match[1].trim() : "";
+}
+
 let databaseUrl =
   process.env.POSTGRES_PRISMA_URL ||
   process.env.POSTGRES_URL ||
   process.env.DATABASE_URL ||
+  readEnvDatabaseUrl() ||
   "";
 
-// If databaseUrl is empty, fallback to local SQLite file
 if (!databaseUrl) {
-  databaseUrl = "file:./dev.db";
+  databaseUrl = "postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=ajaia";
   process.env.DATABASE_URL = databaseUrl;
 }
 
-// Always ensure .env exists with DATABASE_URL so Prisma CLI never throws P1012
-const envPath = path.join(process.cwd(), ".env");
-fs.writeFileSync(envPath, `DATABASE_URL="${databaseUrl}"\n`, "utf8");
+if (!fs.existsSync(envPath)) {
+  fs.writeFileSync(envPath, `DATABASE_URL="${databaseUrl}"\n`, "utf8");
+}
+
 console.log(
-  `🔑 Synchronized .env with DATABASE_URL=${
+  `🔑 Using DATABASE_URL=${
     databaseUrl.startsWith("postgres") ? "postgres://[secured]" : databaseUrl
   }`
 );

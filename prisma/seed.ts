@@ -5,30 +5,31 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("🌱 Seeding database...");
 
-  // Clear existing data
-  await prisma.share.deleteMany();
-  await prisma.document.deleteMany();
-  await prisma.user.deleteMany();
-
-  // Create seeded users
-  const alice = await prisma.user.create({
-    data: {
+  // Upsert seeded users idempotently (no destructive deleteMany)
+  const alice = await prisma.user.upsert({
+    where: { id: "user-alice" },
+    update: { name: "Alice Johnson", email: "alice@ajaia.com" },
+    create: {
       id: "user-alice",
       name: "Alice Johnson",
       email: "alice@ajaia.com",
     },
   });
 
-  const bob = await prisma.user.create({
-    data: {
+  const bob = await prisma.user.upsert({
+    where: { id: "user-bob" },
+    update: { name: "Bob Smith", email: "bob@ajaia.com" },
+    create: {
       id: "user-bob",
       name: "Bob Smith",
       email: "bob@ajaia.com",
     },
   });
 
-  const charlie = await prisma.user.create({
-    data: {
+  const charlie = await prisma.user.upsert({
+    where: { id: "user-charlie" },
+    update: { name: "Charlie Davis", email: "charlie@ajaia.com" },
+    create: {
       id: "user-charlie",
       name: "Charlie Davis",
       email: "charlie@ajaia.com",
@@ -36,10 +37,7 @@ async function main() {
   });
 
   // 1. Alice Doc 1: Welcome to Ajaia Docs
-  const doc1 = await prisma.document.create({
-    data: {
-      title: "Welcome to Ajaia Docs",
-      content: JSON.stringify({
+  const doc1Content = JSON.stringify({
         type: "doc",
         content: [
           {
@@ -103,16 +101,20 @@ async function main() {
             ],
           },
         ],
-      }),
+      });
+  const doc1 = await prisma.document.upsert({
+    where: { id: "doc-alice-welcome" },
+    update: { title: "Welcome to Ajaia Docs", content: doc1Content, ownerId: alice.id },
+    create: {
+      id: "doc-alice-welcome",
+      title: "Welcome to Ajaia Docs",
+      content: doc1Content,
       ownerId: alice.id,
     },
   });
 
   // 2. Alice Doc 2: Product Strategy & Guidelines
-  const docAlice2 = await prisma.document.create({
-    data: {
-      title: "Product Strategy & Guidelines",
-      content: JSON.stringify({
+  const docAlice2Content = JSON.stringify({
         type: "doc",
         content: [
           {
@@ -152,16 +154,20 @@ async function main() {
             ],
           },
         ],
-      }),
+      });
+  const docAlice2 = await prisma.document.upsert({
+    where: { id: "doc-alice-strategy" },
+    update: { title: "Product Strategy & Guidelines", content: docAlice2Content, ownerId: alice.id },
+    create: {
+      id: "doc-alice-strategy",
+      title: "Product Strategy & Guidelines",
+      content: docAlice2Content,
       ownerId: alice.id,
     },
   });
 
   // 3. Bob Doc: Project Roadmap Q1
-  const doc2 = await prisma.document.create({
-    data: {
-      title: "Project Roadmap Q1",
-      content: JSON.stringify({
+  const doc2Content = JSON.stringify({
         type: "doc",
         content: [
           {
@@ -193,16 +199,20 @@ async function main() {
             ],
           },
         ],
-      }),
+      });
+  const doc2 = await prisma.document.upsert({
+    where: { id: "doc-bob-roadmap" },
+    update: { title: "Project Roadmap Q1", content: doc2Content, ownerId: bob.id },
+    create: {
+      id: "doc-bob-roadmap",
+      title: "Project Roadmap Q1",
+      content: doc2Content,
       ownerId: bob.id,
     },
   });
 
   // 4. Charlie Doc: Design Feedback & UI System
-  const docCharlie = await prisma.document.create({
-    data: {
-      title: "Design System & UX Feedback",
-      content: JSON.stringify({
+  const docCharlieContent = JSON.stringify({
         type: "doc",
         content: [
           {
@@ -238,23 +248,36 @@ async function main() {
             ],
           },
         ],
-      }),
+      });
+  const docCharlie = await prisma.document.upsert({
+    where: { id: "doc-charlie-design" },
+    update: { title: "Design System & UX Feedback", content: docCharlieContent, ownerId: charlie.id },
+    create: {
+      id: "doc-charlie-design",
+      title: "Design System & UX Feedback",
+      content: docCharlieContent,
       ownerId: charlie.id,
     },
   });
 
-  // Shares
-  await prisma.share.createMany({
-    data: [
-      { documentId: doc1.id, userId: bob.id, permission: "editor" },
-      { documentId: doc1.id, userId: charlie.id, permission: "viewer" },
-      { documentId: docAlice2.id, userId: bob.id, permission: "viewer" },
-      { documentId: doc2.id, userId: alice.id, permission: "viewer" },
-      { documentId: doc2.id, userId: charlie.id, permission: "viewer" },
-      { documentId: docCharlie.id, userId: alice.id, permission: "editor" },
-      { documentId: docCharlie.id, userId: bob.id, permission: "editor" },
-    ],
-  });
+  // Upsert shares idempotently on composite unique key
+  const shares = [
+    { documentId: doc1.id, userId: bob.id, permission: "editor" },
+    { documentId: doc1.id, userId: charlie.id, permission: "viewer" },
+    { documentId: docAlice2.id, userId: bob.id, permission: "viewer" },
+    { documentId: doc2.id, userId: alice.id, permission: "viewer" },
+    { documentId: doc2.id, userId: charlie.id, permission: "viewer" },
+    { documentId: docCharlie.id, userId: alice.id, permission: "editor" },
+    { documentId: docCharlie.id, userId: bob.id, permission: "editor" },
+  ];
+
+  for (const s of shares) {
+    await prisma.share.upsert({
+      where: { documentId_userId: { documentId: s.documentId, userId: s.userId } },
+      update: { permission: s.permission },
+      create: s,
+    });
+  }
 
   console.log("✅ Seeded users:", [alice.name, bob.name, charlie.name]);
   console.log("✅ Seeded documents across all 3 personas: 4 documents total");

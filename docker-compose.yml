@@ -1,17 +1,75 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wireflow-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wireflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wireflow_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-wireflow}
+    volumes:
+      - wireflow-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wireflow} -d ${POSTGRES_DB:-wireflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: wireflow-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-wireflow_minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-wireflow_minio_dev}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - wireflow-minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    container_name: wireflow-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-wireflow_minio} $${MINIO_ROOT_PASSWORD:-wireflow_minio_dev} &&
+      mc mb --ignore-existing local/$${MINIO_BUCKET:-wireflow-ajaia}
+      "
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ajaia-online-text-editor
+    container_name: wireflow-ajaia-app
     restart: unless-stopped
     ports:
       - "3001:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
     environment:
-      - NODE_ENV=production
-      - DATABASE_URL=file:/app/prisma/dev.db
-    volumes:
-      - ajaia-data:/app/prisma
+      NODE_ENV: production
+      DATABASE_URL: postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=ajaia
+      STORAGE_BACKEND: minio
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: wireflow-ajaia
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-wireflow_minio}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-wireflow_minio_dev}
 
 volumes:
-  ajaia-data:
+  wireflow-pg-data:
+  wireflow-minio-data:
