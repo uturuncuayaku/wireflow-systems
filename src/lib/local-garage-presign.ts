@@ -1,6 +1,6 @@
 /**
- * @file src/lib/local-minio-presign.ts
- * @description Self-contained HMAC-SHA256 capability URL signer and verifier for local Docker MinIO storage.
+ * @file src/lib/local-garage-presign.ts
+ * @description Self-contained HMAC-SHA256 capability URL signer and verifier for local Docker Garage S3 storage.
  * @author Antigravity (Gemini 4 Hydrogen Medium)
  * @skills architecture-deck, personal-site-architecture
  * @date 2026-12-12
@@ -93,7 +93,7 @@ export function verifyHmacPresignToken(
   };
 }
 
-export function createLocalMinioSigner(options: {
+export function createLocalGarageSigner(options: {
   publicBaseUrl: string;
   signingSecret: Uint8Array;
   nowSec?: () => number;

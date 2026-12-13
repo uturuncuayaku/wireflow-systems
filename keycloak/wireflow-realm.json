@@ -1,0 +1,114 @@
+{
+  "realm": "wireflow",
+  "enabled": true,
+  "displayName": "Wireflow Systems",
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "sslRequired": "external",
+  "clients": [
+    {
+      "clientId": "ajaia-web",
+      "name": "Ajaia Text Editor",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/api/auth/callback",
+        "http://localhost:3001/api/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:3001"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:3000/*##http://localhost:3001/*"
+      }
+    },
+    {
+      "clientId": "nutriscan-web",
+      "name": "NutriScan360",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3002/api/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:3002"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "roles": {
+    "client": {
+      "ajaia-web": [
+        {
+          "name": "wireflow-admin",
+          "description": "Administrative override for Ajaia documents"
+        },
+        {
+          "name": "ajaia-editor",
+          "description": "Can create and edit shared Ajaia documents"
+        },
+        {
+          "name": "ajaia-viewer",
+          "description": "Read-only access to shared Ajaia documents"
+        }
+      ],
+      "nutriscan-web": [
+        {
+          "name": "nutriscan-user",
+          "description": "Standard NutriScan360 user role"
+        }
+      ]
+    }
+  },
+  "users": [
+    {
+      "username": "alice",
+      "email": "alice@wireflow.local",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Alice",
+      "lastName": "Wireflow",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "wireflow_dev",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "ajaia-web": ["wireflow-admin", "ajaia-editor"],
+        "nutriscan-web": ["nutriscan-user"]
+      }
+    },
+    {
+      "username": "bob",
+      "email": "bob@wireflow.local",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Bob",
+      "lastName": "Wireflow",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "wireflow_dev",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "ajaia-web": ["ajaia-viewer"],
+        "nutriscan-web": ["nutriscan-user"]
+      }
+    }
+  ]
+}

@@ -25,12 +25,12 @@ function createFakeSigner(): PresignedUrlSigner & {
 } {
   return {
     sign: vi.fn<PresignedUrlSigner["sign"]>(async (req) => {
-      return `https://minio.wireflow.local/${req.bucket}/${req.key}?method=${req.method}&ttl=${req.expiresInSec}`;
+      return `https://garage.wireflow.local/${req.bucket}/${req.key}?method=${req.method}&ttl=${req.expiresInSec}`;
     }),
   };
 }
 
-describe("S3 / MinIO Presigned Upload & Download URLs (PostgreSQL)", () => {
+describe("S3 / Garage Presigned Upload & Download URLs (PostgreSQL)", () => {
   const { schemaName, prisma } = createWorkerPrismaClient(import.meta.url);
 
   afterEach(async () => {

@@ -2,7 +2,7 @@
 name: wireflow-systems-architecture
 description: >-
   Repo-specific architecture, Docker Compose topology, PostgreSQL/Prisma schema
-  upgrades, OIDC/PKCE + jose session security, MinIO HMAC presigning, and
+  upgrades, OIDC/PKCE + jose session security, Garage S3 HMAC presigning, and
   parallel Vitest worker-schema testing specification for Wireflow Systems
   (uturuncuayaku/wireflow-systems). Use whenever extending, refactoring, or
   testing services, routes, or schemas in this repository.
@@ -20,7 +20,7 @@ description: >-
 - **Framework & UI:** Next.js `16.4.6` (App Router + Turbopack), React `19.3.0`, Tiptap `3.34.0`, Tailwind CSS `4.3.3`
 - **Database & ORM:** PostgreSQL `16-alpine` + Prisma `6.19.3` (`@prisma/client`)
 - **Auth & Crypto:** `jose` `6.3.1` (`RS256` JWT verification, `A256GCM` JWE session/PKCE cookies) + Node `node:crypto` (`S256` PKCE, `SHA-256`, `HMAC-SHA256`, `timingSafeEqual`)
-- **Object Storage:** Self-hosted `minio/minio` + `minio/mc` (`wireflow-ajaia` bucket) with zero AWS SDK dependencies
+- **Object Storage:** Self-hosted **Garage** (`dxflrs/garage:v2.6.0` + `garage.toml`, `wireflow-ajaia` bucket) with zero AWS SDK dependencies
 - **Testing & Tooling:** TypeScript `5`, Vitest `5.1.0`, ESLint `9`
 
 ---
@@ -32,9 +32,8 @@ All services run inside one self-contained Docker Compose network without extern
 | Service | Image | Ports | Role & Health Gate |
 | :--- | :--- | :--- | :--- |
 | `postgres` | `postgres:16-alpine` | `5432:5432` | Primary DB (`wireflow`); volume `wireflow-pg-data`; healthcheck `pg_isready -U wireflow -d wireflow` |
-| `minio` | `minio/minio:latest` | `9000`, `9001` | S3-compatible object store; volume `wireflow-minio-data`; healthcheck `/minio/health/live` |
-| `minio-init` | `minio/mc:latest` | — | One-shot init creating `wireflow-ajaia` bucket (`service_healthy` on `minio`) |
-| `app` | Local `Dockerfile` | `3001:3000` | Next.js + Prisma app; `DATABASE_URL` (`?schema=ajaia`), `STORAGE_BACKEND=minio`, `MINIO_ENDPOINT=http://minio:9000` |
+| `garage` | `dxflrs/garage:v2.6.0` | `3900`, `3903` | Lightweight S3-compatible object store; `./garage.toml`; volumes `wireflow-garage-meta`, `wireflow-garage-data` |
+| `app` | Local `Dockerfile` | `3001:3000` | Next.js + Prisma app; `DATABASE_URL` (`?schema=ajaia`), `STORAGE_BACKEND=garage`, `S3_ENDPOINT=http://garage:3900` |
 
 - **Dev DB URL:** `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=ajaia`
 - **Test DB URL:** `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow_test?schema=public` (isolated from dev data)
@@ -48,7 +47,7 @@ All services run inside one self-contained Docker Compose network without extern
    - Remains optional (`String?`) so local seed users (`prisma/seed.ts`) and legacy email rows can exist before first SSO login, and `provisionOrLinkKeycloakUser()` only links by email when `emailVerified === true`.
 2. **`Document` & `Share`:**
    - `Share` enforces `@@unique([documentId, userId])` and `onDelete: Cascade` on `Document`, guaranteeing one canonical permission (`viewer`/`editor` or `VIEWER`/`EDITOR`) per collaborator.
-3. **`AssetRef` (MinIO Object Metadata + Cascading Deletes):**
+3. **`AssetRef` (Garage S3 Object Metadata + Cascading Deletes):**
    - Tracks `documentId`, `s3Key @unique`, `sha256` (64-char lowercase hex), and `sizeBytes`.
    - `onDelete: Cascade` ensures deleting a `Document` automatically cleans up its `AssetRef` rows.
 4. **`ConsumedPkceAttempt` (Database-Level OAuth Replay Guard):**
@@ -74,11 +73,11 @@ All services run inside one self-contained Docker Compose network without extern
 - `src/lib/provision-keycloak-user.ts` — `provisionOrLinkKeycloakUser()` (`matched_sub` | `linked_email` | `created` | conflict guards)
 - `src/lib/session-route.ts`, `src/app/api/auth/session/route.ts`, `src/app/api/auth/handlers.ts` — App Router `GET`/`POST` session & lifecycle handlers
 
-### Authorization & MinIO Storage
+### Authorization & Garage S3 Storage
 - `src/lib/document-authz.ts` — `authorizeDocumentAction()` (`OWNER`, `wireflow-admin`, `EDITOR`, `VIEWER`), `updateDocumentTitle()`, `deleteDocumentWithAssets()`
 - `src/lib/asset-ref-service.ts` — `createDocumentAssetRef()` (`ajaia/docs/<documentId>/` prefix, `1..10 MiB`), `verifyAssetIntegrityForCaller()` (constant-time `SHA-256`)
 - `src/lib/presigned-asset-urls.ts` — `createPresignedUploadUrl()` (`PUT`, `"edit"`), `createPresignedDownloadUrl()` (`GET`, `"read"`)
-- `src/lib/local-minio-presign.ts` — `createHmacPresignToken()`, `verifyHmacPresignToken()`, `createLocalMinioSigner()` (`/api/storage/upload` & `/api/storage/download`)
+- `src/lib/local-garage-presign.ts` — `createHmacPresignToken()`, `verifyHmacPresignToken()`, `createLocalGarageSigner()` (`/api/storage/upload` & `/api/storage/download`)
 
 ---
 

@@ -1,6 +1,6 @@
 /**
- * @file src/tests/local-minio-presign.test.ts
- * @description Vitest suite for self-contained Docker MinIO HMAC presigned PUT/GET capability URLs.
+ * @file src/tests/local-garage-presign.test.ts
+ * @description Vitest suite for self-contained Docker Garage S3 HMAC presigned PUT/GET capability URLs.
  * @author Antigravity (Gemini 4 Hydrogen Medium)
  * @skills architecture-deck, personal-site-architecture
  * @date 2026-12-12
@@ -10,9 +10,9 @@ import { randomBytes } from "node:crypto";
 import { afterAll, afterEach, describe, expect, it } from "vitest";
 import {
   createHmacPresignToken,
-  createLocalMinioSigner,
+  createLocalGarageSigner,
   verifyHmacPresignToken,
-} from "../lib/local-minio-presign";
+} from "../lib/local-garage-presign";
 import {
   createPresignedDownloadUrl,
   createPresignedUploadUrl,
@@ -22,7 +22,7 @@ import {
   resetWorkerSchemaData,
 } from "./helpers/worker-db";
 
-describe("Self-Contained Docker MinIO Presign Flow (No AWS)", () => {
+describe("Self-Contained Docker Garage S3 Presign Flow (No AWS)", () => {
   const { schemaName, prisma } = createWorkerPrismaClient(import.meta.url);
   const signingSecret = randomBytes(32);
 
@@ -36,7 +36,7 @@ describe("Self-Contained Docker MinIO Presign Flow (No AWS)", () => {
 
   it("mints verifiable PUT and GET URLs against local Wireflow storage routes", async () => {
     const now = 1_765_000_000;
-    const signer = createLocalMinioSigner({
+    const signer = createLocalGarageSigner({
       publicBaseUrl: "https://wireflow.local",
       signingSecret,
       nowSec: () => now,
