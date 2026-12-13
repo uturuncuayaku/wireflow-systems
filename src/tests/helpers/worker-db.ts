@@ -24,8 +24,10 @@ export function getWorkerSchemaName(fileKey: string): string {
     ? JSON.parse(rawList)
     : ["vitest_worker_1"];
 
+  // VITEST_POOL_ID is strictly bounded to 1..maxWorkers and reused across files,
+  // whereas VITEST_WORKER_ID can keep incrementing past maxWorkers.
   const workerHint =
-    process.env.VITEST_WORKER_ID ?? process.env.VITEST_POOL_ID ?? fileKey;
+    process.env.VITEST_POOL_ID ?? process.env.VITEST_WORKER_ID ?? fileKey;
   const numericId = Number(workerHint);
   const idx =
     Number.isInteger(numericId) && numericId > 0

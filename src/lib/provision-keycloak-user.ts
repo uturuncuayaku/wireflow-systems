@@ -83,13 +83,20 @@ export async function provisionOrLinkKeycloakUser(
     return { ok: true, user: existingBySub, action: "matched_sub" };
   }
 
-  // 2. Secondary lookup: verified email match where keycloakSub is still null
-  if (normalizedEmail && emailVerified) {
+  // 2. Secondary lookup: reject unverified matches and atomically link verified matches
+  if (normalizedEmail) {
     const existingByEmail = await prisma.user.findUnique({
       where: { email: normalizedEmail },
     });
 
     if (existingByEmail) {
+      if (!emailVerified) {
+        return {
+          ok: false,
+          code: "EMAIL_CONFLICT",
+          message: "Email already exists without verified ownership",
+        };
+      }
       if (existingByEmail.keycloakSub && existingByEmail.keycloakSub !== sub) {
         return {
           ok: false,
@@ -98,16 +105,34 @@ export async function provisionOrLinkKeycloakUser(
         };
       }
 
-      const linked = await prisma.user.update({
-        where: { id: existingByEmail.id },
+      // Atomic null-slot guard inside the SQL UPDATE prevents concurrent link overwrites.
+      const linkResult = await prisma.user.updateMany({
+        where: { id: existingByEmail.id, keycloakSub: null },
         data: { keycloakSub: sub },
       });
-      return { ok: true, user: linked, action: "linked_email" };
+      const accountAfterLinking = await prisma.user.findUniqueOrThrow({
+        where: { id: existingByEmail.id },
+      });
+      if (accountAfterLinking.keycloakSub !== sub) {
+        return {
+          ok: false,
+          code: "SUB_MISMATCH",
+          message: "Account was concurrently linked to another keycloakSub",
+        };
+      }
+      return {
+        ok: true,
+        user: accountAfterLinking,
+        action: linkResult.count === 1 ? "linked_email" : "matched_sub",
+      };
     }
   }
 
-  // 3. Create new user; handle P2002 for concurrent sub creation or unverified email collision
-  const fallbackEmail = normalizedEmail ?? `${sub}@keycloak.wireflow.local`;
+  // 3. Create new user; only persist real email when verified to prevent squatting
+  const fallbackEmail =
+    normalizedEmail && emailVerified
+      ? normalizedEmail
+      : `${sub}@keycloak.wireflow.local`;
   const displayName = identity.name?.trim() || fallbackEmail.split("@")[0];
   try {
     const created = await prisma.user.create({

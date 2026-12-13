@@ -84,9 +84,12 @@ export async function exchangeAuthorizationCodeForTokens(
       signal: controller.signal,
     });
   } catch (err) {
+    // Check both AbortError and TimeoutError (AbortSignal.timeout rejects with TimeoutError).
+    // Note: 504 does NOT prove Keycloak didn't already consume the authorization code.
     if (
       controller.signal.aborted ||
-      (err instanceof Error && err.name === "AbortError")
+      (err instanceof Error &&
+        (err.name === "AbortError" || err.name === "TimeoutError"))
     ) {
       throw new TokenExchangeError(
         "TIMEOUT",

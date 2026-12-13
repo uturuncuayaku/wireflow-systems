@@ -55,6 +55,7 @@ export async function unsealSessionToken(
   const { payload } = await jwtDecrypt(token, secretKey, {
     contentEncryptionAlgorithms: ["A256GCM"],
     keyManagementAlgorithms: ["dir"],
+    requiredClaims: ["exp"],
   });
 
   if (typeof payload.sub !== "string" || typeof payload.email !== "string") {
