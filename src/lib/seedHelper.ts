@@ -53,7 +53,7 @@ export async function ensureSeeded(prisma: PrismaClient) {
       data: {
         id: "user-alice",
         name: "Alice Johnson",
-        email: "alice@editor.com",
+        email: "alice@wireflow.local",
       },
     });
 
@@ -61,7 +61,7 @@ export async function ensureSeeded(prisma: PrismaClient) {
       data: {
         id: "user-bob",
         name: "Bob Smith",
-        email: "bob@editor.com",
+        email: "bob@wireflow.local",
       },
     });
 
@@ -69,7 +69,7 @@ export async function ensureSeeded(prisma: PrismaClient) {
       data: {
         id: "user-charlie",
         name: "Charlie Davis",
-        email: "charlie@editor.com",
+        email: "charlie@wireflow.local",
       },
     });
 

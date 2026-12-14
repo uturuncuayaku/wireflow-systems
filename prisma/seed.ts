@@ -16,31 +16,31 @@ async function main() {
   // Upsert seeded users idempotently (no destructive deleteMany)
   const alice = await prisma.user.upsert({
     where: { id: "user-alice" },
-    update: { name: "Alice Johnson", email: "alice@editor.com" },
+    update: { name: "Alice Johnson", email: "alice@wireflow.local" },
     create: {
       id: "user-alice",
       name: "Alice Johnson",
-      email: "alice@editor.com",
+      email: "alice@wireflow.local",
     },
   });
 
   const bob = await prisma.user.upsert({
     where: { id: "user-bob" },
-    update: { name: "Bob Smith", email: "bob@editor.com" },
+    update: { name: "Bob Smith", email: "bob@wireflow.local" },
     create: {
       id: "user-bob",
       name: "Bob Smith",
-      email: "bob@editor.com",
+      email: "bob@wireflow.local",
     },
   });
 
   const charlie = await prisma.user.upsert({
     where: { id: "user-charlie" },
-    update: { name: "Charlie Davis", email: "charlie@editor.com" },
+    update: { name: "Charlie Davis", email: "charlie@wireflow.local" },
     create: {
       id: "user-charlie",
       name: "Charlie Davis",
-      email: "charlie@editor.com",
+      email: "charlie@wireflow.local",
     },
   });
 

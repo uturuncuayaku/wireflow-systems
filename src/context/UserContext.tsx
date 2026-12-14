@@ -18,6 +18,8 @@ interface UserContextType {
   currentUser: User | null;
   users: User[];
   isLoading: boolean;
+  isAuthenticated: boolean;
+  authRoles: string[];
   isDrawerOpen: boolean;
   setCurrentUser: (user: User) => void;
   switchUser: (userId: string) => void;
@@ -34,21 +36,21 @@ const SEEDED_USERS_DEFAULT: User[] = [
   {
     id: "user-alice",
     name: "Alice Johnson",
-    email: "alice@editor.com",
+    email: "alice@wireflow.local",
     avatarUrl: null,
     roleTitle: "Team Lead & Document Owner",
   },
   {
     id: "user-bob",
     name: "Bob Smith",
-    email: "bob@editor.com",
+    email: "bob@wireflow.local",
     avatarUrl: null,
     roleTitle: "Full Stack Engineer",
   },
   {
     id: "user-charlie",
     name: "Charlie Davis",
-    email: "charlie@editor.com",
+    email: "charlie@wireflow.local",
     avatarUrl: null,
     roleTitle: "Product Designer / Reviewer",
   },
@@ -58,15 +60,30 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [users, setUsers] = useState<User[]>(SEEDED_USERS_DEFAULT);
   const [currentUser, setCurrentUser] = useState<User | null>(SEEDED_USERS_DEFAULT[0]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authRoles, setAuthRoles] = useState<string[]>([]);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const fetchUsers = async () => {
     try {
-      const res = await fetch("/api/users");
-      if (res.ok) {
-        const data = await res.json();
+      const [usersRes, sessionRes] = await Promise.all([
+        fetch("/api/users"),
+        fetch("/api/auth/session", { credentials: "same-origin" }).catch(() => null),
+      ]);
+
+      const sessionData =
+        sessionRes && sessionRes.ok
+          ? ((await sessionRes.json()) as {
+              authenticated?: boolean;
+              user?: { sub: string; email: string; roles: string[] };
+            })
+          : null;
+
+      let mappedUsers = SEEDED_USERS_DEFAULT;
+      if (usersRes.ok) {
+        const data = await usersRes.json();
         if (Array.isArray(data) && data.length > 0) {
-          const mappedUsers = data.map((u: any) => ({
+          mappedUsers = data.map((u: any) => ({
             ...u,
             roleTitle:
               u.id === "user-alice"
@@ -76,17 +93,34 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
                 : "Product Reviewer",
           }));
           setUsers(mappedUsers);
-
-          // Restore saved user or default to first
-          const savedUserId = typeof window !== "undefined" ? localStorage.getItem("editor_active_user") : null;
-          const matched = mappedUsers.find((u: any) => u.id === savedUserId);
-          if (matched) {
-            setCurrentUser(matched);
-          } else {
-            setCurrentUser(mappedUsers[0]);
-          }
         }
       }
+
+      if (sessionData?.authenticated && sessionData.user) {
+        setIsAuthenticated(true);
+        setAuthRoles(sessionData.user.roles ?? []);
+        setIsDrawerOpen(false);
+        const byEmail = mappedUsers.find(
+          (u) => u.email.toLowerCase() === sessionData.user!.email.toLowerCase()
+        );
+        setCurrentUser(
+          byEmail ?? {
+            id: sessionData.user.sub,
+            name: sessionData.user.email.split("@")[0],
+            email: sessionData.user.email,
+            avatarUrl: null,
+            roleTitle: "Keycloak SSO User",
+          }
+        );
+        return;
+      }
+
+      setIsAuthenticated(false);
+      setAuthRoles([]);
+      const savedUserId =
+        typeof window !== "undefined" ? localStorage.getItem("editor_active_user") : null;
+      const matched = mappedUsers.find((u) => u.id === savedUserId);
+      setCurrentUser(matched ?? mappedUsers[0]);
     } catch (err) {
       console.error("Failed to load users:", err);
     } finally {
@@ -99,6 +133,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const switchUser = (userId: string) => {
+    if (isAuthenticated) return;
     const selected = users.find((u) => u.id === userId);
     if (selected) {
       setCurrentUser(selected);
@@ -109,9 +144,13 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const openDrawer = () => setIsDrawerOpen(true);
+  const openDrawer = () => {
+    if (!isAuthenticated) setIsDrawerOpen(true);
+  };
   const closeDrawer = () => setIsDrawerOpen(false);
-  const toggleDrawer = () => setIsDrawerOpen((prev) => !prev);
+  const toggleDrawer = () => {
+    if (!isAuthenticated) setIsDrawerOpen((prev) => !prev);
+  };
 
   return (
     <UserContext.Provider
@@ -119,6 +158,8 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         currentUser,
         users,
         isLoading,
+        isAuthenticated,
+        authRoles,
         isDrawerOpen,
         setCurrentUser,
         switchUser,
