@@ -40,7 +40,7 @@ export function digestsMatchConstantTime(
 }
 
 export function expectedAssetKeyPrefix(documentId: string): string {
-  return `ajaia/docs/${documentId}/`;
+  return `editor/docs/${documentId}/`;
 }
 
 export async function createDocumentAssetRef(

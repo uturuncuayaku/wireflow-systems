@@ -56,7 +56,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: wireflow-ajaia-app
+    container_name: wireflow-editor-app
     restart: unless-stopped
     ports:
       - "3001:3000"
@@ -69,14 +69,14 @@ services:
         condition: service_started
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=ajaia
+      DATABASE_URL: postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=editor
       KEYCLOAK_ISSUER: http://localhost:${KEYCLOAK_PORT:-8180}/realms/wireflow
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080/realms/wireflow
-      KEYCLOAK_CLIENT_ID: ajaia-web
+      KEYCLOAK_CLIENT_ID: editor-web
       STORAGE_BACKEND: garage
       S3_ENDPOINT: http://garage:3900
       S3_REGION: garage
-      S3_BUCKET: wireflow-ajaia
+      S3_BUCKET: wireflow-editor
       S3_ACCESS_KEY: ${GARAGE_ACCESS_KEY:-wireflow_garage}
       S3_SECRET_KEY: ${GARAGE_SECRET_KEY:-wireflow_garage_dev}
 

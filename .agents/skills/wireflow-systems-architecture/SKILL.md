@@ -11,7 +11,7 @@ description: >-
 # Wireflow Systems — Enterprise Architecture Skill
 
 **Repository:** `uturuncuayaku/wireflow-systems` (Private)  
-**Launching Point:** Expanded from Ajaia Online Text Editor into a self-hosted enterprise identity and application ecosystem (hosting **Ajaia Text Editor** and planned **NutriScan360**).
+**Launching Point:** Expanded from Wireflow Collaborative Text Editor into a self-hosted enterprise identity and application ecosystem (hosting **Wireflow Text Editor** and planned **NutriScan360**).
 
 ---
 
@@ -20,7 +20,7 @@ description: >-
 - **Framework & UI:** Next.js `16.4.6` (App Router + Turbopack), React `19.3.0`, Tiptap `3.34.0`, Tailwind CSS `4.3.3`
 - **Database & ORM:** PostgreSQL `16-alpine` + Prisma `6.19.3` (`@prisma/client`)
 - **Auth & Crypto:** `jose` `6.3.1` (`RS256` JWT verification, `A256GCM` JWE session/PKCE cookies) + Node `node:crypto` (`S256` PKCE, `SHA-256`, `HMAC-SHA256`, `timingSafeEqual`)
-- **Object Storage:** Self-hosted **Garage** (`dxflrs/garage:v2.6.0` + `garage.toml`, `wireflow-ajaia` bucket) with zero AWS SDK dependencies
+- **Object Storage:** Self-hosted **Garage** (`dxflrs/garage:v2.6.0` + `garage.toml`, `wireflow-editor` bucket) with zero AWS SDK dependencies
 - **Testing & Tooling:** TypeScript `5`, Vitest `5.1.0`, ESLint `9`
 
 ---
@@ -33,9 +33,9 @@ All services run inside one self-contained Docker Compose network without extern
 | :--- | :--- | :--- | :--- |
 | `postgres` | `postgres:16-alpine` | `5432:5432` | Primary DB (`wireflow`); volume `wireflow-pg-data`; healthcheck `pg_isready -U wireflow -d wireflow` |
 | `garage` | `dxflrs/garage:v2.6.0` | `3900`, `3903` | Lightweight S3-compatible object store; `./garage.toml`; volumes `wireflow-garage-meta`, `wireflow-garage-data` |
-| `app` | Local `Dockerfile` | `3001:3000` | Next.js + Prisma app; `DATABASE_URL` (`?schema=ajaia`), `STORAGE_BACKEND=garage`, `S3_ENDPOINT=http://garage:3900` |
+| `app` | Local `Dockerfile` | `3001:3000` | Next.js + Prisma app; `DATABASE_URL` (`?schema=editor`), `STORAGE_BACKEND=garage`, `S3_ENDPOINT=http://garage:3900` |
 
-- **Dev DB URL:** `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=ajaia`
+- **Dev DB URL:** `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=editor`
 - **Test DB URL:** `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow_test?schema=public` (isolated from dev data)
 
 ---
@@ -55,7 +55,7 @@ All services run inside one self-contained Docker Compose network without extern
    - Atomic `create()` catches Prisma `P2002` unique-constraint errors so concurrent or replayed OAuth callbacks cannot both succeed.
 5. **Idempotent Seeding (`prisma/seed.ts` & `prisma/prepare.ts`):**
    - `seed.ts` uses `upsert` with deterministic IDs (`user-alice`, `doc-alice-welcome`, etc.) and never runs destructive `deleteMany()`.
-   - `prepare.ts` preserves existing `.env` `DATABASE_URL` values and defaults to PostgreSQL (`schema=ajaia`).
+   - `prepare.ts` preserves existing `.env` `DATABASE_URL` values and defaults to PostgreSQL (`schema=editor`).
 
 ---
 
@@ -75,7 +75,7 @@ All services run inside one self-contained Docker Compose network without extern
 
 ### Authorization & Garage S3 Storage
 - `src/lib/document-authz.ts` — `authorizeDocumentAction()` (`OWNER`, `wireflow-admin`, `EDITOR`, `VIEWER`), `updateDocumentTitle()`, `deleteDocumentWithAssets()`
-- `src/lib/asset-ref-service.ts` — `createDocumentAssetRef()` (`ajaia/docs/<documentId>/` prefix, `1..10 MiB`), `verifyAssetIntegrityForCaller()` (constant-time `SHA-256`)
+- `src/lib/asset-ref-service.ts` — `createDocumentAssetRef()` (`editor/docs/<documentId>/` prefix, `1..10 MiB`), `verifyAssetIntegrityForCaller()` (constant-time `SHA-256`)
 - `src/lib/presigned-asset-urls.ts` — `createPresignedUploadUrl()` (`PUT`, `"edit"`), `createPresignedDownloadUrl()` (`GET`, `"read"`)
 - `src/lib/local-garage-presign.ts` — `createHmacPresignToken()`, `verifyHmacPresignToken()`, `createLocalGarageSigner()` (`/api/storage/upload` & `/api/storage/download`)
 

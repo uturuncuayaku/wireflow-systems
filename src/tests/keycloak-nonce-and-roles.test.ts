@@ -15,7 +15,7 @@ import {
 } from "../lib/keycloak-oidc-verify";
 
 const ISSUER = "http://localhost:8080/realms/wireflow";
-const CLIENT_ID = "wireflow-ajaia-web";
+const CLIENT_ID = "wireflow-editor-web";
 
 describe("OIDC Nonce Verification & Strict Client-Scoped Roles", () => {
   let privateKey: CryptoKey;
@@ -43,7 +43,7 @@ describe("OIDC Nonce Verification & Strict Client-Scoped Roles", () => {
       nonce: "nonce-session-alpha",
       email: "andres@wireflow.local",
       resource_access: {
-        [CLIENT_ID]: { roles: ["ajaia-editor", "wireflow-admin"] },
+        [CLIENT_ID]: { roles: ["editor-write", "wireflow-admin"] },
       },
     });
 
@@ -56,7 +56,7 @@ describe("OIDC Nonce Verification & Strict Client-Scoped Roles", () => {
     expect(payload.sub).toBe("kc-sub-andres");
     expect(payload.nonce).toBe("nonce-session-alpha");
     expect(extractClientScopedRoles(payload, CLIENT_ID)).toEqual([
-      "ajaia-editor",
+      "editor-write",
       "wireflow-admin",
     ]);
   });
@@ -99,13 +99,13 @@ describe("OIDC Nonce Verification & Strict Client-Scoped Roles", () => {
         realm_access: { roles: ["realm-only-role"] },
         resource_access: {
           "nutriscan360-web": { roles: ["wireflow-admin", "super-user"] },
-          [CLIENT_ID]: { roles: ["ajaia-viewer", "ajaia-viewer", 42, null] },
+          [CLIENT_ID]: { roles: ["editor-read", "editor-read", 42, null] },
         },
       },
       CLIENT_ID
     );
 
-    expect(roles).toEqual(["ajaia-viewer"]);
+    expect(roles).toEqual(["editor-read"]);
     expect(roles).not.toContain("wireflow-admin");
     expect(roles).not.toContain("realm-only-role");
   });

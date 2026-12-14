@@ -29,7 +29,7 @@ describe("OAuth Callback PKCE Cleanup & Logout Session Clearing", () => {
     const res = await handleOAuthCallback({
       sub: "kc-sub-andres",
       email: "andres@wireflow.local",
-      roles: ["ajaia-editor"],
+      roles: ["editor-write"],
     });
 
     expect(res.status).toBe(200);

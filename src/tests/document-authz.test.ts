@@ -52,7 +52,7 @@ describe("Document Ownership, Share Permissions & Keycloak RBAC (PostgreSQL)", (
         ownerId: alice.id,
         assets: {
           create: {
-            s3Key: "ajaia/q4-diagram.svg",
+            s3Key: "editor/q4-diagram.svg",
             sha256: "b".repeat(64),
             sizeBytes: 8192,
           },
@@ -67,18 +67,18 @@ describe("Document Ownership, Share Permissions & Keycloak RBAC (PostgreSQL)", (
     });
 
     const sessions: Record<string, CallerSession> = {
-      alice: { sub: "kc-alice", email: alice.email, roles: ["ajaia-user"] },
-      bob: { sub: "kc-bob", email: bob.email, roles: ["ajaia-user"] },
+      alice: { sub: "kc-alice", email: alice.email, roles: ["editor-user"] },
+      bob: { sub: "kc-bob", email: bob.email, roles: ["editor-user"] },
       charlie: {
         sub: "kc-charlie",
         email: charlie.email,
-        roles: ["ajaia-user"],
+        roles: ["editor-user"],
       },
-      diana: { sub: "kc-diana", email: diana.email, roles: ["ajaia-user"] },
+      diana: { sub: "kc-diana", email: diana.email, roles: ["editor-user"] },
       admin: {
         sub: "kc-admin",
         email: admin.email,
-        roles: ["ajaia-user", "wireflow-admin"],
+        roles: ["editor-user", "wireflow-admin"],
       },
     };
 

@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ajaia Online Text Editor",
+  title: "Wireflow Collaborative Text Editor",
   description:
-    "Lightweight collaborative document editor inspired by Google Docs and styled after Ajaia AI.",
+    "Lightweight collaborative document editor inspired by Google Docs and built for Wireflow Systems.",
 };
 
 export default function RootLayout({

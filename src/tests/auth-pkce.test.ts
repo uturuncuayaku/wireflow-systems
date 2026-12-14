@@ -38,9 +38,9 @@ describe("OIDC PKCE (S256) & Claims Normalization", () => {
     expect(normalizeKeycloakRoles({})).toEqual([]);
     expect(
       normalizeKeycloakRoles({
-        realm_access: { roles: ["ajaia-editor", "wireflow-admin"] },
-        resource_access: { "wireflow-app": { roles: ["ajaia-editor", "doc-audit"] } },
+        realm_access: { roles: ["editor-write", "wireflow-admin"] },
+        resource_access: { "wireflow-app": { roles: ["editor-write", "doc-audit"] } },
       })
-    ).toEqual(["ajaia-editor", "wireflow-admin", "doc-audit"]);
+    ).toEqual(["editor-write", "wireflow-admin", "doc-audit"]);
   });
 });

@@ -1,6 +1,6 @@
 # Wireflow Systems
 
-Self-contained, single-orchestration enterprise identity and application ecosystem hosting the **Ajaia Text Editor** (collaborative rich-text workspace) and planned **NutriScan360** web app. Runs entirely on local Docker Compose infrastructure with **no AWS cloud services**.
+Self-contained, single-orchestration enterprise identity and application ecosystem hosting the **Wireflow Text Editor** (collaborative rich-text workspace) and planned **NutriScan360** web app. Runs entirely on local Docker Compose infrastructure with **no AWS cloud services**.
 
 ---
 
@@ -9,8 +9,8 @@ Self-contained, single-orchestration enterprise identity and application ecosyst
 - **Orchestration:** Single-stack `docker-compose.yml` network (`postgres`, `keycloak`, `garage`, `app`) — with **Mailpit** SMTP capture and **mkcert** TLS 1.3 clamping planned for the local HTTPS/email backbone.
 - **Web Application:** Next.js `16.4.6` (App Router + Turbopack), React `19.3.0`, TypeScript `5`, Tailwind CSS `4.3.3`, Tiptap `3.34.0`.
 - **Database:** PostgreSQL `16-alpine` (`wireflow-postgres`) + Prisma `6.19.3`.
-  - Host connection: `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=ajaia`
-  - In-container connection: `postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=ajaia`
+  - Host connection: `postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=editor`
+  - In-container connection: `postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=editor`
 - **Object Storage:** Self-hosted **Garage** (`dxflrs/garage:v2.6.0` on `:3900` S3 API / `:3903` admin API, configured via `garage.toml`). Lightweight single Rust binary with zero `@aws-sdk` cloud dependencies.
 - **Testing:** Vitest `5.1.0` with a pre-pushed worker-schema pool in a dedicated `wireflow_test` database.
 
@@ -20,7 +20,7 @@ Self-contained, single-orchestration enterprise identity and application ecosyst
 
 ### 1. PostgreSQL & Prisma Schema (`prisma/schema.prisma`)
 
-- Uses `provider = "postgresql"` with schema isolation (`?schema=ajaia`).
+- Uses `provider = "postgresql"` with schema isolation (`?schema=editor`).
 - **Models:**
   - `User` — optional unique `keycloakSub` for deterministic SSO linking alongside unique `email`.
   - `Document` — collaborative rich-text document owned by `User`.
@@ -41,7 +41,7 @@ Self-contained, single-orchestration enterprise identity and application ecosyst
 ### 3. Document RBAC & Self-Contained Garage S3 Storage
 
 - **Document Authorization (`src/lib/document-authz.ts`):** Enforces `OWNER`, `wireflow-admin` override, `EDITOR`, and `VIEWER` permissions for `read`, `edit`, `delete`, and `share`, with cascading `AssetRef` deletion.
-- **Asset Integrity & Local Presigning:** `src/lib/asset-ref-service.ts`, `src/lib/presigned-asset-urls.ts`, and `src/lib/local-garage-presign.ts` enforce `ajaia/docs/<documentId>/` key scoping, constant-time `SHA-256` digest checks, and HMAC-SHA256 signed capability URLs for `/api/storage/upload` (`PUT`) and `/api/storage/download` (`GET`) backed by Garage.
+- **Asset Integrity & Local Presigning:** `src/lib/asset-ref-service.ts`, `src/lib/presigned-asset-urls.ts`, and `src/lib/local-garage-presign.ts` enforce `editor/docs/<documentId>/` key scoping, constant-time `SHA-256` digest checks, and HMAC-SHA256 signed capability URLs for `/api/storage/upload` (`PUT`) and `/api/storage/download` (`GET`) backed by Garage.
 
 ### 4. Parallel Isolated Vitest Suite
 
@@ -96,7 +96,7 @@ wireflow-systems/
 ├── docker-compose.yml                  # postgres, keycloak, garage, app
 ├── garage.toml                         # Single-node Garage S3 config
 ├── keycloak/
-│   └── wireflow-realm.json             # Auto-imported wireflow realm (ajaia-web, nutriscan-web)
+│   └── wireflow-realm.json             # Auto-imported wireflow realm (editor-web, nutriscan-web)
 ├── prisma/
 │   ├── prepare.ts                      # .env + PostgreSQL provider guard
 │   ├── schema.prisma                   # User, Document, Share, AssetRef, ConsumedPkceAttempt

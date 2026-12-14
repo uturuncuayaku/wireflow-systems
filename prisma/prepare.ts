@@ -28,7 +28,7 @@ let databaseUrl =
   "";
 
 if (!databaseUrl) {
-  databaseUrl = "postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=ajaia";
+  databaseUrl = "postgresql://wireflow:wireflow_dev@localhost:5432/wireflow?schema=editor";
   process.env.DATABASE_URL = databaseUrl;
 }
 

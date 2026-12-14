@@ -18,7 +18,7 @@ import {
   resetWorkerSchemaData,
 } from "./helpers/worker-db";
 
-const BUCKET = "wireflow-ajaia-dev";
+const BUCKET = "wireflow-editor-dev";
 
 function createFakeSigner(): PresignedUrlSigner & {
   sign: ReturnType<typeof vi.fn<PresignedUrlSigner["sign"]>>;
@@ -79,7 +79,7 @@ describe("S3 / Garage Presigned Upload & Download URLs (PostgreSQL)", () => {
         },
         assets: {
           create: {
-            s3Key: "ajaia/docs/seeded/topology.png",
+            s3Key: "editor/docs/seeded/topology.png",
             sha256: "c".repeat(64),
             sizeBytes: 2048,
           },
@@ -88,7 +88,7 @@ describe("S3 / Garage Presigned Upload & Download URLs (PostgreSQL)", () => {
       include: { assets: true },
     });
 
-    const actualKey = `ajaia/docs/${doc.id}/topology.png`;
+    const actualKey = `editor/docs/${doc.id}/topology.png`;
     const asset = await prisma.assetRef.update({
       where: { id: doc.assets[0].id },
       data: { s3Key: actualKey },
@@ -98,22 +98,22 @@ describe("S3 / Garage Presigned Upload & Download URLs (PostgreSQL)", () => {
       owner: {
         sub: "kc-presign-owner",
         email: owner.email,
-        roles: ["ajaia-user"],
+        roles: ["editor-user"],
       },
       editor: {
         sub: "kc-presign-editor",
         email: editor.email,
-        roles: ["ajaia-user"],
+        roles: ["editor-user"],
       },
       viewer: {
         sub: "kc-presign-viewer",
         email: viewer.email,
-        roles: ["ajaia-user"],
+        roles: ["editor-user"],
       },
       outsider: {
         sub: "kc-presign-outsider",
         email: outsider.email,
-        roles: ["ajaia-user"],
+        roles: ["editor-user"],
       },
     };
 
@@ -141,7 +141,7 @@ describe("S3 / Garage Presigned Upload & Download URLs (PostgreSQL)", () => {
     expect(editorRes.ok).toBe(true);
     if (editorRes.ok) {
       expect(editorRes.data.method).toBe("PUT");
-      expect(editorRes.data.key).toBe(`ajaia/docs/${doc.id}/arch_diagram.png`);
+      expect(editorRes.data.key).toBe(`editor/docs/${doc.id}/arch_diagram.png`);
       expect(editorRes.data.expiresInSec).toBe(180);
     }
     expect(signer.sign).toHaveBeenCalledTimes(1);

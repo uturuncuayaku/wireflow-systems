@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useUser } from "@/context/UserContext";
-import AjaiaNavBar from "@/components/AjaiaNavBar";
+import WireflowNavBar from "@/components/WireflowNavBar";
 import DocumentEditor from "@/components/Editor";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
 import Link from "next/link";
@@ -51,7 +51,7 @@ export default function DocumentClient({ documentId }: { documentId: string }) {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <AjaiaNavBar isEditing={true} />
+      <WireflowNavBar isEditing={true} />
 
       <main className="flex-1 flex flex-col">
         {loading ? (

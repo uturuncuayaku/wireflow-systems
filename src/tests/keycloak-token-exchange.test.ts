@@ -63,7 +63,7 @@ describe("Keycloak Token Endpoint Failures, Timeouts & Error Mapping", () => {
       replayStore: freshReplayStore(),
       tokenExchange: {
         tokenEndpoint: TOKEN_ENDPOINT,
-        clientId: "wireflow-ajaia-web",
+        clientId: "wireflow-editor-web",
         redirectUri: "https://wireflow.local/api/auth/callback",
         fetchImpl: mockFetch,
       },
@@ -121,7 +121,7 @@ describe("Keycloak Token Endpoint Failures, Timeouts & Error Mapping", () => {
       replayStore: freshReplayStore(),
       tokenExchange: {
         tokenEndpoint: TOKEN_ENDPOINT,
-        clientId: "wireflow-ajaia-web",
+        clientId: "wireflow-editor-web",
         redirectUri: "https://wireflow.local/api/auth/callback",
         timeoutMs: 250,
         fetchImpl: hangingFetch,
@@ -169,7 +169,7 @@ describe("Keycloak Token Endpoint Failures, Timeouts & Error Mapping", () => {
       replayStore: freshReplayStore(),
       tokenExchange: {
         tokenEndpoint: TOKEN_ENDPOINT,
-        clientId: "wireflow-ajaia-web",
+        clientId: "wireflow-editor-web",
         redirectUri: "https://wireflow.local/api/auth/callback",
         fetchImpl: downFetch,
       },

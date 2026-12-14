@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useUser } from "@/context/UserContext";
 import { Plus, Upload, User, ChevronDown, Menu } from "lucide-react";
 
-interface AjaiaNavBarProps {
+interface WireflowNavBarProps {
   onNewDocument?: () => void;
   onOpenUpload?: () => void;
   isEditing?: boolean;
 }
 
-export default function AjaiaNavBar({ onNewDocument, onOpenUpload, isEditing = false }: AjaiaNavBarProps) {
+export default function WireflowNavBar({ onNewDocument, onOpenUpload, isEditing = false }: WireflowNavBarProps) {
   const { currentUser, openDrawer } = useUser();
 
   const getInitials = (name: string) => {
@@ -25,19 +25,19 @@ export default function AjaiaNavBar({ onNewDocument, onOpenUpload, isEditing = f
   return (
     <header className="sticky top-0 z-40 w-full h-[72px] bg-[#000000]/80 backdrop-blur-md border-b border-white/10 transition-colors">
       <div className="w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Left: Ajaia Brand Logo & Editor Badge */}
+        {/* Left: Wireflow Brand Logo & Editor Badge */}
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-3 group">
-            {/* Geometric Ajaia Logo Icon */}
+            {/* Geometric Wireflow Logo Icon */}
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#001d6b] via-[#1e1b4b] to-[#000] border border-[#97c2f8]/30 flex items-center justify-center shadow-[0_0_15px_rgba(151,194,248,0.2)] group-hover:border-[#97c2f8]/60 transition-all">
-              <span className="font-bold text-lg tracking-tighter text-[#97c2f8]">A</span>
+              <span className="font-bold text-lg tracking-tighter text-[#97c2f8]">W</span>
             </div>
             <div className="flex flex-col">
               <span className="text-lg font-bold tracking-tight text-white group-hover:text-[#97c2f8] transition-colors">
-                Ajaia
+                Wireflow
               </span>
               <span className="text-[10px] tracking-wider uppercase text-zinc-400 font-medium">
-                Online Text Editor
+                Collaborative Text Editor
               </span>
             </div>
           </Link>
@@ -82,7 +82,7 @@ export default function AjaiaNavBar({ onNewDocument, onOpenUpload, isEditing = f
             </button>
           )}
 
-          {/* User Switcher Trigger (Ajaia Drawer Button) */}
+          {/* User Switcher Trigger (Wireflow Drawer Button) */}
           <button
             onClick={openDrawer}
             className="flex items-center gap-2.5 pl-2.5 pr-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/15 hover:border-[#97c2f8]/40 transition-all cursor-pointer group"

@@ -83,7 +83,7 @@ describe("Protected Document Routes + Keycloak Claims (PostgreSQL)", () => {
         ownerId: owner.id,
         assets: {
           create: {
-            s3Key: "ajaia/spec-001.pdf",
+            s3Key: "editor/spec-001.pdf",
             sha256: "a".repeat(64),
             sizeBytes: 2048,
           },
@@ -97,7 +97,7 @@ describe("Protected Document Routes + Keycloak Claims (PostgreSQL)", () => {
       {
         sub: "kc-sub-alice-001",
         email: "alice@wireflow.local",
-        roles: ["ajaia-editor"],
+        roles: ["editor-write"],
       },
       doc.id
     );
@@ -135,7 +135,7 @@ describe("Protected Document Routes + Keycloak Claims (PostgreSQL)", () => {
       {
         sub: "kc-sub-bob-002",
         email: "bob@wireflow.local",
-        roles: ["ajaia-viewer"],
+        roles: ["editor-read"],
       },
       doc.id
     );

@@ -12,31 +12,31 @@ import { normalizeKeycloakRoles } from "../lib/keycloak-claims";
 import { verifyBearerToken } from "../lib/jose-session";
 
 const ISSUER = "http://localhost:8080/realms/wireflow";
-const AUDIENCE = "wireflow-ajaia-web";
+const AUDIENCE = "wireflow-editor-web";
 
 describe("Keycloak Role-Claim Normalization", () => {
   it("merges and deduplicates realm and client roles", () => {
     const normalized = normalizeKeycloakRoles(
       {
         sub: "kc-user-123",
-        realm_access: { roles: ["offline_access", "ajaia-editor", "ajaia-editor"] },
+        realm_access: { roles: ["offline_access", "editor-write", "editor-write"] },
         resource_access: {
-          "wireflow-ajaia-web": {
-            roles: ["ajaia-editor", "doc-publisher"],
+          "wireflow-editor-web": {
+            roles: ["editor-write", "doc-publisher"],
           },
           "other-client": {
             roles: ["other-admin"],
           },
         },
       },
-      "wireflow-ajaia-web"
+      "wireflow-editor-web"
     );
 
-    expect(normalized.realmRoles).toEqual(["offline_access", "ajaia-editor"]);
-    expect(normalized.clientRoles).toEqual(["ajaia-editor", "doc-publisher"]);
+    expect(normalized.realmRoles).toEqual(["offline_access", "editor-write"]);
+    expect(normalized.clientRoles).toEqual(["editor-write", "doc-publisher"]);
     expect(normalized.allRoles).toEqual([
       "offline_access",
-      "ajaia-editor",
+      "editor-write",
       "doc-publisher",
     ]);
   });
@@ -47,10 +47,10 @@ describe("Keycloak Role-Claim Normalization", () => {
         sub: "kc-user-456",
         realm_access: { roles: "not-an-array" },
         resource_access: {
-          "wireflow-ajaia-web": { roles: [123, null, "  ", "viewer"] },
+          "wireflow-editor-web": { roles: [123, null, "  ", "viewer"] },
         },
       },
-      "wireflow-ajaia-web"
+      "wireflow-editor-web"
     );
 
     expect(normalized.realmRoles).toEqual([]);
@@ -78,7 +78,7 @@ describe("jose JWT Verification", () => {
       email: "andres@wireflow.local",
       realm_access: { roles: ["wireflow-member"] },
       resource_access: {
-        [AUDIENCE]: { roles: ["ajaia-editor"] },
+        [AUDIENCE]: { roles: ["editor-write"] },
       },
     })
       .setProtectedHeader({ alg: "RS256" })
@@ -96,7 +96,7 @@ describe("jose JWT Verification", () => {
 
     const roles = normalizeKeycloakRoles(payload, AUDIENCE);
     expect(payload.sub).toBe("kc-sub-andres");
-    expect(roles.allRoles).toEqual(["wireflow-member", "ajaia-editor"]);
+    expect(roles.allRoles).toEqual(["wireflow-member", "editor-write"]);
   });
 
   it("rejects an expired token", async () => {

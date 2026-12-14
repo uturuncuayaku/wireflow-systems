@@ -1,6 +1,6 @@
 /**
  * @file prisma/seed.ts
- * @description Idempotent database seed script using Prisma upsert for baseline Wireflow / Ajaia users, documents, and shares.
+ * @description Idempotent database seed script using Prisma upsert for baseline Wireflow / Wireflow users, documents, and shares.
  * @author Antigravity (Gemini 4 Hydrogen Medium)
  * @skills architecture-deck, personal-site-architecture
  * @date 2026-12-12
@@ -16,49 +16,49 @@ async function main() {
   // Upsert seeded users idempotently (no destructive deleteMany)
   const alice = await prisma.user.upsert({
     where: { id: "user-alice" },
-    update: { name: "Alice Johnson", email: "alice@ajaia.com" },
+    update: { name: "Alice Johnson", email: "alice@editor.com" },
     create: {
       id: "user-alice",
       name: "Alice Johnson",
-      email: "alice@ajaia.com",
+      email: "alice@editor.com",
     },
   });
 
   const bob = await prisma.user.upsert({
     where: { id: "user-bob" },
-    update: { name: "Bob Smith", email: "bob@ajaia.com" },
+    update: { name: "Bob Smith", email: "bob@editor.com" },
     create: {
       id: "user-bob",
       name: "Bob Smith",
-      email: "bob@ajaia.com",
+      email: "bob@editor.com",
     },
   });
 
   const charlie = await prisma.user.upsert({
     where: { id: "user-charlie" },
-    update: { name: "Charlie Davis", email: "charlie@ajaia.com" },
+    update: { name: "Charlie Davis", email: "charlie@editor.com" },
     create: {
       id: "user-charlie",
       name: "Charlie Davis",
-      email: "charlie@ajaia.com",
+      email: "charlie@editor.com",
     },
   });
 
-  // 1. Alice Doc 1: Welcome to Ajaia Docs
+  // 1. Alice Doc 1: Welcome to Wireflow Docs
   const doc1Content = JSON.stringify({
         type: "doc",
         content: [
           {
             type: "heading",
             attrs: { level: 1 },
-            content: [{ type: "text", text: "Welcome to Ajaia Docs" }],
+            content: [{ type: "text", text: "Welcome to Wireflow Docs" }],
           },
           {
             type: "paragraph",
             content: [
               {
                 type: "text",
-                text: "This is a collaborative document editor built for Ajaia LLC. You can create, edit, and share documents with your team.",
+                text: "This is a collaborative document editor built for Wireflow LLC. You can create, edit, and share documents with your team.",
               },
             ],
           },
@@ -112,10 +112,10 @@ async function main() {
       });
   const doc1 = await prisma.document.upsert({
     where: { id: "doc-alice-welcome" },
-    update: { title: "Welcome to Ajaia Docs", content: doc1Content, ownerId: alice.id },
+    update: { title: "Welcome to Wireflow Docs", content: doc1Content, ownerId: alice.id },
     create: {
       id: "doc-alice-welcome",
-      title: "Welcome to Ajaia Docs",
+      title: "Welcome to Wireflow Docs",
       content: doc1Content,
       ownerId: alice.id,
     },
@@ -157,7 +157,7 @@ async function main() {
               },
               {
                 type: "listItem",
-                content: [{ type: "paragraph", content: [{ type: "text", text: "Design intuitive interfaces matching Ajaia's dark aesthetic." }] }],
+                content: [{ type: "paragraph", content: [{ type: "text", text: "Design intuitive interfaces matching Wireflow's dark aesthetic." }] }],
               },
             ],
           },
@@ -233,7 +233,7 @@ async function main() {
             content: [
               {
                 type: "text",
-                text: "Review of the Ajaia website design tokens: background swirl canvas, sky blue highlights (#97c2f8), and slide-out persona drawer.",
+                text: "Review of the Wireflow website design tokens: background swirl canvas, sky blue highlights (#97c2f8), and slide-out persona drawer.",
               },
             ],
           },

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/context/UserContext";
-import AjaiaNavBar from "@/components/AjaiaNavBar";
+import WireflowNavBar from "@/components/WireflowNavBar";
 import DocumentList from "@/components/DocumentList";
 import UploadModal from "@/components/UploadModal";
 import toast from "react-hot-toast";
@@ -78,8 +78,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Ajaia Top Navigation Banner */}
-      <AjaiaNavBar
+      {/* Wireflow Top Navigation Banner */}
+      <WireflowNavBar
         onNewDocument={handleNewDocument}
         onOpenUpload={() => setIsUploadOpen(true)}
       />

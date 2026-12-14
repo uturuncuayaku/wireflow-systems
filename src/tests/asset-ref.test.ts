@@ -68,13 +68,13 @@ describe("S3 AssetRef Creation, SHA-256 Verification & Authorization (PostgreSQL
     });
 
     const sessions: Record<string, CallerSession> = {
-      owner: { sub: "kc-owner", email: owner.email, roles: ["ajaia-user"] },
-      editor: { sub: "kc-editor", email: editor.email, roles: ["ajaia-user"] },
-      viewer: { sub: "kc-viewer", email: viewer.email, roles: ["ajaia-user"] },
+      owner: { sub: "kc-owner", email: owner.email, roles: ["editor-user"] },
+      editor: { sub: "kc-editor", email: editor.email, roles: ["editor-user"] },
+      viewer: { sub: "kc-viewer", email: viewer.email, roles: ["editor-user"] },
       outsider: {
         sub: "kc-outsider",
         email: outsider.email,
-        roles: ["ajaia-user"],
+        roles: ["editor-user"],
       },
     };
 
@@ -85,7 +85,7 @@ describe("S3 AssetRef Creation, SHA-256 Verification & Authorization (PostgreSQL
     const { doc, sessions } = await seedDocAndUsers();
     const content = new TextEncoder().encode("wireflow-diagram-payload-v1");
     const digest = computeSha256Hex(content);
-    const key = `ajaia/docs/${doc.id}/diagram.bin`;
+    const key = `editor/docs/${doc.id}/diagram.bin`;
 
     const store = createMemoryObjectStore({ [key]: content });
 
@@ -118,7 +118,7 @@ describe("S3 AssetRef Creation, SHA-256 Verification & Authorization (PostgreSQL
     const { doc, sessions } = await seedDocAndUsers();
     const content = new TextEncoder().encode("secret-asset");
     const digest = computeSha256Hex(content);
-    const key = `ajaia/docs/${doc.id}/secret.bin`;
+    const key = `editor/docs/${doc.id}/secret.bin`;
     const store = createMemoryObjectStore({ [key]: content });
 
     const viewerCreate = await createDocumentAssetRef(prisma, sessions.viewer, {
@@ -163,11 +163,11 @@ describe("S3 AssetRef Creation, SHA-256 Verification & Authorization (PostgreSQL
     const originalBytes = new TextEncoder().encode("original-bytes");
     const tamperedBytes = new TextEncoder().encode("tampered-bytes");
     const originalDigest = computeSha256Hex(originalBytes);
-    const key = `ajaia/docs/${doc.id}/file.dat`;
+    const key = `editor/docs/${doc.id}/file.dat`;
 
     const badKeyRes = await createDocumentAssetRef(prisma, sessions.owner, {
       documentId: doc.id,
-      s3Key: `ajaia/docs/other-doc-id/file.dat`,
+      s3Key: `editor/docs/other-doc-id/file.dat`,
       sha256: originalDigest,
       sizeBytes: originalBytes.byteLength,
     });

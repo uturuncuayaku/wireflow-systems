@@ -25,7 +25,7 @@ import {
 
 const ISSUER = "http://localhost:8080/realms/wireflow";
 const TOKEN_ENDPOINT = `${ISSUER}/protocol/openid-connect/token`;
-const CLIENT_ID = "wireflow-ajaia-web";
+const CLIENT_ID = "wireflow-editor-web";
 
 describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Cookie", () => {
   const { schemaName, prisma } = createWorkerPrismaClient(import.meta.url);
@@ -77,7 +77,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
       emailVerified: true,
       nonce: "nonce-valid-001",
       resourceAccess: {
-        [CLIENT_ID]: { roles: ["ajaia-editor"] },
+        [CLIENT_ID]: { roles: ["editor-write"] },
         "nutriscan360-web": { roles: ["wireflow-admin"] },
       },
     });
@@ -137,7 +137,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
 
     expect(body.authenticated).toBe(true);
     expect(body.sub).toBe("kc-sub-andres-integrated");
-    expect(body.roles).toEqual(["ajaia-editor"]);
+    expect(body.roles).toEqual(["editor-write"]);
     expect(body.provisioningAction).toBe("created");
 
     const dbUser = await prisma.user.findUnique({
@@ -160,7 +160,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
       cookieSecret
     );
     expect(unsealed.sub).toBe("kc-sub-andres-integrated");
-    expect(unsealed.roles).toEqual(["ajaia-editor"]);
+    expect(unsealed.roles).toEqual(["editor-write"]);
 
     expect(clearedPkce?.value).toBe("");
     expect(clearedPkce?.["max-age"]).toBe("0");
@@ -173,7 +173,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
       emailVerified: true,
       nonce: "nonce-from-different-login",
       resourceAccess: {
-        [CLIENT_ID]: { roles: ["ajaia-editor"] },
+        [CLIENT_ID]: { roles: ["editor-write"] },
       },
     });
 
@@ -240,7 +240,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
       emailVerified: true,
       nonce: "nonce-replay-001",
       resourceAccess: {
-        [CLIENT_ID]: { roles: ["ajaia-editor"] },
+        [CLIENT_ID]: { roles: ["editor-write"] },
       },
     });
 
@@ -336,7 +336,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
       emailVerified: false,
       nonce: "nonce-unverified-link-001",
       resourceAccess: {
-        [CLIENT_ID]: { roles: ["ajaia-editor"] },
+        [CLIENT_ID]: { roles: ["editor-write"] },
       },
     });
 
@@ -405,7 +405,7 @@ describe("Integrated OAuth Callback: Nonce + Client Roles + Prisma + __Host- Coo
       emailVerified: false,
       nonce: "nonce-unverified-new-001",
       resourceAccess: {
-        [CLIENT_ID]: { roles: ["ajaia-viewer"] },
+        [CLIENT_ID]: { roles: ["editor-read"] },
       },
     });
 

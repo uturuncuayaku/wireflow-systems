@@ -25,7 +25,7 @@ describe("jose Encrypted Session Tokens", () => {
       {
         sub: "kc-sub-andres",
         email: "andres@wireflow.local",
-        roles: ["ajaia-editor", "wireflow-admin"],
+        roles: ["editor-write", "wireflow-admin"],
       },
       validKey,
       900
@@ -38,7 +38,7 @@ describe("jose Encrypted Session Tokens", () => {
     const unsealed = await unsealSessionToken(sealed, validKey);
     expect(unsealed.sub).toBe("kc-sub-andres");
     expect(unsealed.email).toBe("andres@wireflow.local");
-    expect(unsealed.roles).toEqual(["ajaia-editor", "wireflow-admin"]);
+    expect(unsealed.roles).toEqual(["editor-write", "wireflow-admin"]);
   });
 
   it("rejects tokens decrypted with a different key or tampered ciphertext", async () => {

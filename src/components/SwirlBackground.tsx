@@ -24,7 +24,7 @@ export default function SwirlBackground() {
 
     window.addEventListener("resize", handleResize);
 
-    // Dynamic wave parameters inspired by Ajaia's dark theme & fluid motions
+    // Dynamic wave parameters inspired by Wireflow's dark theme & fluid motions
     let time = 0;
 
     const waves = [

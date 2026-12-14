@@ -91,7 +91,7 @@ export default function DocumentList({
 
   return (
     <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      {/* Hero Welcome Banner Styled after Ajaia */}
+      {/* Hero Welcome Banner Styled after Wireflow */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#001d6b]/40 via-[#1e1b4b]/30 to-[#000000]/50 backdrop-blur-xl border border-white/15 p-6 sm:p-10 mb-8 shadow-2xl">
         <div className="relative z-10 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#97c2f8]/10 border border-[#97c2f8]/30 text-xs font-semibold text-[#97c2f8] mb-4">

@@ -65,7 +65,7 @@ export async function createTestAssetRef(
   const asset = await prisma.assetRef.create({
     data: {
       documentId,
-      s3Key: overrides.s3Key ?? `ajaia/assets/${tag}.bin`,
+      s3Key: overrides.s3Key ?? `editor/assets/${tag}.bin`,
       sha256: overrides.sha256 ?? tag.repeat(8),
       sizeBytes: overrides.sizeBytes ?? 1024,
     },

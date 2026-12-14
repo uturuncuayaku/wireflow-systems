@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 
 // Test suite for Core Logic: Document Creation, Permissions, and File Parsing
-describe("Ajaia Online Text Editor — Core Logic Tests", () => {
+describe("Wireflow Collaborative Text Editor — Core Logic Tests", () => {
   // 1. Permission Matrix Check
   describe("Permission Matrix Check", () => {
     function canEditDocument(

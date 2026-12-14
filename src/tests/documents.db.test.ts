@@ -73,7 +73,7 @@ describe("Wireflow PostgreSQL — Pre-Pushed Worker Schema Integration", () => {
   it("rejects duplicate s3Key values at the database level", async () => {
     const owner = await createTestUser(prisma, tracker);
     const doc = await createTestDocument(prisma, tracker, owner.id);
-    const sharedKey = `ajaia/shared-${randomUUID()}.png`;
+    const sharedKey = `editor/shared-${randomUUID()}.png`;
 
     await createTestAssetRef(prisma, tracker, doc.id, { s3Key: sharedKey });
 

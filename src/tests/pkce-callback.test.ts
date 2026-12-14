@@ -119,7 +119,7 @@ describe("OAuth PKCE Callback Validation, Replay & Error Cleanup", () => {
       tokenExchangeResult: {
         sub: "kc-sub-andres",
         email: "andres@wireflow.local",
-        roles: ["ajaia-editor"],
+        roles: ["editor-write"],
       },
     });
 
@@ -144,7 +144,7 @@ describe("OAuth PKCE Callback Validation, Replay & Error Cleanup", () => {
       tokenExchangeResult: {
         sub: "kc-sub-andres",
         email: "andres@wireflow.local",
-        roles: ["ajaia-editor"],
+        roles: ["editor-write"],
       },
     });
 

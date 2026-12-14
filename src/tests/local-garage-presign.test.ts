@@ -51,7 +51,7 @@ describe("Self-Contained Docker Garage S3 Presign Flow (No AWS)", () => {
         ownerId: owner.id,
         assets: {
           create: {
-            s3Key: "ajaia/docs/placeholder/net.png",
+            s3Key: "editor/docs/placeholder/net.png",
             sha256: "d".repeat(64),
             sizeBytes: 512,
           },
@@ -60,7 +60,7 @@ describe("Self-Contained Docker Garage S3 Presign Flow (No AWS)", () => {
       include: { assets: true },
     });
 
-    const validKey = `ajaia/docs/${doc.id}/net.png`;
+    const validKey = `editor/docs/${doc.id}/net.png`;
     const asset = await prisma.assetRef.update({
       where: { id: doc.assets[0].id },
       data: { s3Key: validKey },
@@ -69,11 +69,11 @@ describe("Self-Contained Docker Garage S3 Presign Flow (No AWS)", () => {
     const session = {
       sub: "kc-ops-1",
       email: "ops@wireflow.local",
-      roles: ["ajaia-user"],
+      roles: ["editor-user"],
     };
 
     const putRes = await createPresignedUploadUrl(prisma, signer, session, {
-      bucket: "wireflow-ajaia",
+      bucket: "wireflow-editor",
       documentId: doc.id,
       fileName: "net.png",
       contentType: "image/png",
@@ -90,14 +90,14 @@ describe("Self-Contained Docker Garage S3 Presign Flow (No AWS)", () => {
     const verifiedPut = verifyHmacPresignToken(putToken, signingSecret, now);
     expect(verifiedPut).toEqual({
       method: "PUT",
-      bucket: "wireflow-ajaia",
+      bucket: "wireflow-editor",
       key: validKey,
       contentType: "image/png",
       exp: now + 120,
     });
 
     const getRes = await createPresignedDownloadUrl(prisma, signer, session, {
-      bucket: "wireflow-ajaia",
+      bucket: "wireflow-editor",
       assetId: asset.id,
       expiresInSec: 60,
     });
@@ -119,8 +119,8 @@ describe("Self-Contained Docker Garage S3 Presign Flow (No AWS)", () => {
     const token = createHmacPresignToken(
       {
         method: "GET",
-        bucket: "wireflow-ajaia",
-        key: "ajaia/docs/doc-1/file.txt",
+        bucket: "wireflow-editor",
+        key: "editor/docs/doc-1/file.txt",
         exp: 2_000_000_000,
       },
       signingSecret

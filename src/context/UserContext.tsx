@@ -34,21 +34,21 @@ const SEEDED_USERS_DEFAULT: User[] = [
   {
     id: "user-alice",
     name: "Alice Johnson",
-    email: "alice@ajaia.com",
+    email: "alice@editor.com",
     avatarUrl: null,
     roleTitle: "Team Lead & Document Owner",
   },
   {
     id: "user-bob",
     name: "Bob Smith",
-    email: "bob@ajaia.com",
+    email: "bob@editor.com",
     avatarUrl: null,
     roleTitle: "Full Stack Engineer",
   },
   {
     id: "user-charlie",
     name: "Charlie Davis",
-    email: "charlie@ajaia.com",
+    email: "charlie@editor.com",
     avatarUrl: null,
     roleTitle: "Product Designer / Reviewer",
   },
@@ -78,7 +78,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
           setUsers(mappedUsers);
 
           // Restore saved user or default to first
-          const savedUserId = typeof window !== "undefined" ? localStorage.getItem("ajaia_active_user") : null;
+          const savedUserId = typeof window !== "undefined" ? localStorage.getItem("editor_active_user") : null;
           const matched = mappedUsers.find((u: any) => u.id === savedUserId);
           if (matched) {
             setCurrentUser(matched);
@@ -103,8 +103,8 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     if (selected) {
       setCurrentUser(selected);
       if (typeof window !== "undefined") {
-        localStorage.setItem("ajaia_active_user", selected.id);
-        document.cookie = `ajaia_user_id=${selected.id}; path=/; max-age=86400`;
+        localStorage.setItem("editor_active_user", selected.id);
+        document.cookie = `editor_user_id=${selected.id}; path=/; max-age=86400`;
       }
     }
   };

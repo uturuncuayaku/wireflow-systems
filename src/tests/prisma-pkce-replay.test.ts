@@ -59,7 +59,7 @@ describe("PostgreSQL / Prisma PKCE Replay Guard (Worker Isolated)", () => {
       tokenExchangeResult: {
         sub: "kc-sub-pg",
         email: "pg@wireflow.local",
-        roles: ["ajaia-editor"],
+        roles: ["editor-write"],
       },
     });
     expect(firstRes.status).toBe(200);

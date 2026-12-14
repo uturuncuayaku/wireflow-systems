@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for Ajaia Online Text Editor
+# Multi-stage Dockerfile for Wireflow Collaborative Text Editor
 FROM node:20-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache libc6-compat openssl

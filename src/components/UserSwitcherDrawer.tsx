@@ -156,7 +156,7 @@ export default function UserSwitcherDrawer() {
 
           {/* Footer note */}
           <div className="pt-4 border-t border-white/10 text-xs text-zinc-400 text-center">
-            <p>Ajaia Online Text Editor · Simulated Auth Session</p>
+            <p>Wireflow Collaborative Text Editor · Simulated Auth Session</p>
           </div>
         </div>
       </div>

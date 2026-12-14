@@ -29,7 +29,7 @@ describe("Next.js App Router Session Cookie Route Handler", () => {
       body: JSON.stringify({
         sub: "kc-sub-andres",
         email: "andres@wireflow.local",
-        roles: ["ajaia-editor", "wireflow-admin"],
+        roles: ["editor-write", "wireflow-admin"],
       }),
     });
 
@@ -65,7 +65,7 @@ describe("Next.js App Router Session Cookie Route Handler", () => {
     expect(payload.authenticated).toBe(true);
     expect(payload.user.sub).toBe("kc-sub-andres");
     expect(payload.user.email).toBe("andres@wireflow.local");
-    expect(payload.user.roles).toEqual(["ajaia-editor", "wireflow-admin"]);
+    expect(payload.user.roles).toEqual(["editor-write", "wireflow-admin"]);
   });
 
   it("returns 401 when session cookie is missing or tampered", async () => {

@@ -1,6 +1,6 @@
 /**
  * @file next.config.ts
- * @description Next.js configuration for the Wireflow Systems / Ajaia web application.
+ * @description Next.js configuration for the Wireflow Systems / Wireflow web application.
  * @author Antigravity (Gemini 4 Hydrogen Medium)
  * @skills architecture-deck, personal-site-architecture
  * @date 2026-12-12
