@@ -4,7 +4,7 @@ services:
     container_name: wireflow-postgres
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-wireflow}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wireflow_dev}
@@ -34,11 +34,19 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-wireflow_admin_dev}
       KC_HEALTH_ENABLED: "true"
-      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/certs/auth.wireflow.localhost.pem
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/certs/auth.wireflow.localhost-key.pem
+      KC_HTTPS_PROTOCOLS: TLSv1.3
+      KC_HOSTNAME: https://auth.wireflow.localhost:${KEYCLOAK_PORT:-8180}
+      KC_HOSTNAME_STRICT: "true"
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     ports:
-      - "${KEYCLOAK_PORT:-8180}:8080"
+      - "127.0.0.1:${KEYCLOAK_PORT:-8180}:8443"
     volumes:
       - ./keycloak/wireflow-realm.json:/opt/keycloak/data/import/wireflow-realm.json:ro
+      - ./certs/auth.wireflow.localhost.pem:/opt/keycloak/conf/certs/auth.wireflow.localhost.pem:ro
+      - ./certs/auth.wireflow.localhost-key.pem:/opt/keycloak/conf/certs/auth.wireflow.localhost-key.pem:ro
 
   garage:
     image: dxflrs/garage:v2.6.0
@@ -49,8 +57,8 @@ services:
       - wireflow-garage-meta:/var/lib/garage/meta
       - wireflow-garage-data:/var/lib/garage/data
     ports:
-      - "3900:3900" # S3 API
-      - "3903:3903" # Admin API & metrics
+      - "127.0.0.1:3900:3900" # S3 API
+      - "127.0.0.1:3903:3903" # Admin API & metrics
 
   app:
     build:
@@ -59,7 +67,7 @@ services:
     container_name: wireflow-editor-app
     restart: unless-stopped
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -70,7 +78,8 @@ services:
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=editor
-      KEYCLOAK_ISSUER: http://localhost:${KEYCLOAK_PORT:-8180}/realms/wireflow
+      APP_BASE_URL: https://wireflow-editor.localhost:3001
+      KEYCLOAK_ISSUER: https://auth.wireflow.localhost:${KEYCLOAK_PORT:-8180}/realms/wireflow
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080/realms/wireflow
       KEYCLOAK_CLIENT_ID: editor-web
       STORAGE_BACKEND: garage

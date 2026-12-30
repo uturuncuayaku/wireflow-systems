@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:https": "node scripts/dev-https.mjs",
     "build": "npx tsx prisma/prepare.ts && npx prisma generate && npx prisma db push && npx next build",
     "start": "next start",
     "lint": "eslint",
