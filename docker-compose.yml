@@ -50,6 +50,7 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-wireflow_admin_dev}
       KC_HEALTH_ENABLED: "true"
+      KC_LEGACY_OBSERVABILITY_INTERFACE: "true"
       KC_HTTP_ENABLED: "true"
       KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/certs/auth.wireflow.localhost.pem
       KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/certs/auth.wireflow.localhost-key.pem
@@ -64,7 +65,7 @@ services:
       - ./certs/auth.wireflow.localhost.pem:/opt/keycloak/conf/certs/auth.wireflow.localhost.pem:ro
       - ./certs/auth.wireflow.localhost-key.pem:/opt/keycloak/conf/certs/auth.wireflow.localhost-key.pem:ro
     healthcheck:
-      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && echo -e 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080 && echo -e 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
       interval: 10s
       timeout: 5s
       retries: 12
