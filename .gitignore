@@ -20,9 +20,12 @@
 # production
 /build
 
-# misc
+# misc & local TLS material (never commit private keys or local certs)
 .DS_Store
 *.pem
+*.key
+*.crt
+/certs/
 
 # debug
 npm-debug.log*

@@ -16,16 +16,16 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
       "redirectUris": [
-        "http://localhost:3000/api/auth/callback",
-        "http://localhost:3001/api/auth/callback"
+        "https://wireflow-editor.localhost:3000/api/auth/callback",
+        "https://wireflow-editor.localhost:3001/api/auth/callback"
       ],
       "webOrigins": [
-        "http://localhost:3000",
-        "http://localhost:3001"
+        "https://wireflow-editor.localhost:3000",
+        "https://wireflow-editor.localhost:3001"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:3000/*##http://localhost:3001/*"
+        "post.logout.redirect.uris": "https://wireflow-editor.localhost:3000/*##https://wireflow-editor.localhost:3001/*"
       }
     },
     {

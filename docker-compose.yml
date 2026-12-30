@@ -3,8 +3,13 @@ services:
     image: postgres:16-alpine
     container_name: wireflow-postgres
     restart: unless-stopped
+    init: true
+    networks:
+      - wireflow-net
+    security_opt:
+      - no-new-privileges:true
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-wireflow}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wireflow_dev}
@@ -16,11 +21,22 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+      start_period: 10s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
     container_name: wireflow-keycloak
     restart: unless-stopped
+    init: true
+    networks:
+      - wireflow-net
+    security_opt:
+      - no-new-privileges:true
     command: ["start-dev", "--import-realm"]
     depends_on:
       postgres:
@@ -34,23 +50,52 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-wireflow_admin_dev}
       KC_HEALTH_ENABLED: "true"
-      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+      KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/conf/certs/auth.wireflow.localhost.pem
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/conf/certs/auth.wireflow.localhost-key.pem
+      KC_HTTPS_PROTOCOLS: TLSv1.3
+      KC_HOSTNAME: https://auth.wireflow.localhost:${KEYCLOAK_PORT:-8180}
+      KC_HOSTNAME_STRICT: "true"
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     ports:
-      - "${KEYCLOAK_PORT:-8180}:8080"
+      - "127.0.0.1:${KEYCLOAK_PORT:-8180}:8443"
     volumes:
       - ./keycloak/wireflow-realm.json:/opt/keycloak/data/import/wireflow-realm.json:ro
+      - ./certs/auth.wireflow.localhost.pem:/opt/keycloak/conf/certs/auth.wireflow.localhost.pem:ro
+      - ./certs/auth.wireflow.localhost-key.pem:/opt/keycloak/conf/certs/auth.wireflow.localhost-key.pem:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && echo -e 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   garage:
     image: dxflrs/garage:v2.6.0
     container_name: wireflow-garage
     restart: unless-stopped
+    init: true
+    networks:
+      - wireflow-net
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - ./garage.toml:/etc/garage.toml:ro
       - wireflow-garage-meta:/var/lib/garage/meta
       - wireflow-garage-data:/var/lib/garage/data
     ports:
-      - "3900:3900" # S3 API
-      - "3903:3903" # Admin API & metrics
+      - "127.0.0.1:3900:3900" # S3 API
+      - "127.0.0.1:3903:3903" # Admin API & metrics
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   app:
     build:
@@ -58,19 +103,25 @@ services:
       dockerfile: Dockerfile
     container_name: wireflow-editor-app
     restart: unless-stopped
+    init: true
+    networks:
+      - wireflow-net
+    security_opt:
+      - no-new-privileges:true
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     depends_on:
       postgres:
         condition: service_healthy
       keycloak:
-        condition: service_started
+        condition: service_healthy
       garage:
         condition: service_started
     environment:
       NODE_ENV: production
       DATABASE_URL: postgresql://wireflow:wireflow_dev@postgres:5432/wireflow?schema=editor
-      KEYCLOAK_ISSUER: http://localhost:${KEYCLOAK_PORT:-8180}/realms/wireflow
+      APP_BASE_URL: https://wireflow-editor.localhost:3001
+      KEYCLOAK_ISSUER: https://auth.wireflow.localhost:${KEYCLOAK_PORT:-8180}/realms/wireflow
       KEYCLOAK_INTERNAL_URL: http://keycloak:8080/realms/wireflow
       KEYCLOAK_CLIENT_ID: editor-web
       STORAGE_BACKEND: garage
@@ -79,6 +130,15 @@ services:
       S3_BUCKET: wireflow-editor
       S3_ACCESS_KEY: ${GARAGE_ACCESS_KEY:-wireflow_garage}
       S3_SECRET_KEY: ${GARAGE_SECRET_KEY:-wireflow_garage_dev}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  wireflow-net:
+    driver: bridge
 
 volumes:
   wireflow-pg-data:
